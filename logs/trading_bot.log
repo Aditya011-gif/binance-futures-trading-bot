@@ -1,0 +1,34 @@
+2026-05-01 13:07:27 | INFO     | trading_bot.validators | Validating order parameters...
+2026-05-01 13:07:27 | DEBUG    | trading_bot.validators | Symbol validated: BTCUSDT
+2026-05-01 13:07:27 | DEBUG    | trading_bot.validators | Side validated: BUY
+2026-05-01 13:07:27 | DEBUG    | trading_bot.validators | Order type validated: MARKET
+2026-05-01 13:07:27 | DEBUG    | trading_bot.validators | Quantity validated: 0.001
+2026-05-01 13:07:27 | DEBUG    | trading_bot.validators | Price validated: None
+2026-05-01 13:07:27 | DEBUG    | trading_bot.validators | Stop price validated: None
+2026-05-01 13:07:27 | INFO     | trading_bot.validators | All parameters validated successfully.
+2026-05-01 13:07:27 | INFO     | trading_bot.client   | BinanceClient initialized (testnet: https://testnet.binancefuture.com)
+2026-05-01 13:07:27 | DEBUG    | trading_bot.client   | API Request: GET /fapi/v1/ping | params={}
+2026-05-01 13:07:28 | DEBUG    | trading_bot.client   | API Response: HTTP 200 | body={}
+2026-05-01 13:07:28 | INFO     | trading_bot.client   | Ping successful — API is reachable.
+2026-05-01 13:07:28 | INFO     | trading_bot.orders   | Placing order: MARKET BUY BTCUSDT qty=0.001 price=None stop=None
+2026-05-01 13:07:28 | DEBUG    | trading_bot.orders   | Built order payload: {'symbol': 'BTCUSDT', 'side': 'BUY', 'quantity': 0.001, 'type': 'MARKET'}
+2026-05-01 13:07:28 | DEBUG    | trading_bot.client   | API Request: POST /fapi/v1/order | params={'symbol': 'BTCUSDT', 'side': 'BUY', 'quantity': 0.001, 'type': 'MARKET', 'timestamp': 1777621048486, 'recvWindow': 5000}
+2026-05-01 13:07:28 | DEBUG    | trading_bot.client   | API Response: HTTP 200 | body={"orderId":13095728030,"symbol":"BTCUSDT","status":"NEW","clientOrderId":"S76ACiNmhBeAzSOOqyrXZe","price":"0.00","avgPrice":"0.00","origQty":"0.0010","executedQty":"0.0000","cumQty":"0.0000","cumQuote":"0.000000","timeInForce":"GTC","type":"MARKET","reduceOnly":false,"closePosition":false,"side":"BUY","positionSide":"BOTH","stopPrice":"0.00","workingType":"CONTRACT_PRICE","priceProtect":false,"origType":"MARKET","priceMatch":"NONE","selfTradePreventionMode":"EXPIRE_MAKER","goodTillDate":0,"updat
+2026-05-01 13:07:28 | INFO     | trading_bot.orders   | Order placed successfully: orderId=13095728030 symbol=BTCUSDT status=NEW executedQty=0.0000 avgPrice=0.00
+2026-05-01 13:07:35 | INFO     | trading_bot.validators | Validating order parameters...
+2026-05-01 13:07:35 | DEBUG    | trading_bot.validators | Symbol validated: ETHUSDT
+2026-05-01 13:07:35 | DEBUG    | trading_bot.validators | Side validated: SELL
+2026-05-01 13:07:35 | DEBUG    | trading_bot.validators | Order type validated: LIMIT
+2026-05-01 13:07:35 | DEBUG    | trading_bot.validators | Quantity validated: 0.01
+2026-05-01 13:07:35 | DEBUG    | trading_bot.validators | Price validated: 3500.0
+2026-05-01 13:07:35 | DEBUG    | trading_bot.validators | Stop price validated: None
+2026-05-01 13:07:35 | INFO     | trading_bot.validators | All parameters validated successfully.
+2026-05-01 13:07:35 | INFO     | trading_bot.client   | BinanceClient initialized (testnet: https://testnet.binancefuture.com)
+2026-05-01 13:07:35 | DEBUG    | trading_bot.client   | API Request: GET /fapi/v1/ping | params={}
+2026-05-01 13:07:36 | DEBUG    | trading_bot.client   | API Response: HTTP 200 | body={}
+2026-05-01 13:07:36 | INFO     | trading_bot.client   | Ping successful — API is reachable.
+2026-05-01 13:07:36 | INFO     | trading_bot.orders   | Placing order: LIMIT SELL ETHUSDT qty=0.01 price=3500.0 stop=None
+2026-05-01 13:07:36 | DEBUG    | trading_bot.orders   | Built order payload: {'symbol': 'ETHUSDT', 'side': 'SELL', 'quantity': 0.01, 'type': 'LIMIT', 'price': 3500.0, 'timeInForce': 'GTC'}
+2026-05-01 13:07:36 | DEBUG    | trading_bot.client   | API Request: POST /fapi/v1/order | params={'symbol': 'ETHUSDT', 'side': 'SELL', 'quantity': 0.01, 'type': 'LIMIT', 'price': 3500.0, 'timeInForce': 'GTC', 'timestamp': 1777621056369, 'recvWindow': 5000}
+2026-05-01 13:07:36 | DEBUG    | trading_bot.client   | API Response: HTTP 200 | body={"orderId":8676186633,"symbol":"ETHUSDT","status":"NEW","clientOrderId":"QnSL4OeZNvjZRdDBhBXDqC","price":"3500.00","avgPrice":"0.00","origQty":"0.010","executedQty":"0.000","cumQty":"0.000","cumQuote":"0.00000","timeInForce":"GTC","type":"LIMIT","reduceOnly":false,"closePosition":false,"side":"SELL","positionSide":"BOTH","stopPrice":"0.00","workingType":"CONTRACT_PRICE","priceProtect":false,"origType":"LIMIT","priceMatch":"NONE","selfTradePreventionMode":"EXPIRE_MAKER","goodTillDate":0,"updateTi
+2026-05-01 13:07:36 | INFO     | trading_bot.orders   | Order placed successfully: orderId=8676186633 symbol=ETHUSDT status=NEW executedQty=0.000 avgPrice=0.00
