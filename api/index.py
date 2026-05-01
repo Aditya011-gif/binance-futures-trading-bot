@@ -18,6 +18,16 @@ def get_client():
         raise ValueError("API credentials not found in environment variables.")
     return BinanceClient(api_key, api_secret)
 
+@app.route('/')
+def serve_index():
+    # Read index.html from the parent directory
+    html_path = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'index.html')
+    try:
+        with open(html_path, 'r', encoding='utf-8') as f:
+            return f.read()
+    except FileNotFoundError:
+        return "UI File Not Found", 404
+
 @app.route('/api/ping', methods=['GET'])
 def ping():
     try:
