@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Binance Futures Testnet Bot</title>
+    <style>
+        :root {
+            --bg: #0f172a;
+            --surface: #1e293b;
+            --primary: #3b82f6;
+            --success: #10b981;
+            --danger: #ef4444;
+            --text: #f8fafc;
+            --text-muted: #94a3b8;
+            --border: #334155;
+        }
+        body {
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            margin: 0;
+            padding: 2rem;
+            display: flex;
+            justify-content: center;
+        }
+        .container {
+            max-width: 800px;
+            width: 100%;
+        }
+        .header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+        .card {
+            background-color: var(--surface);
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            border: 1px solid var(--border);
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        }
+        h2 {
+            margin-top: 0;
+            font-size: 1.25rem;
+            color: var(--text);
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 0.75rem;
+            margin-bottom: 1rem;
+        }
+        .grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+        .form-group {
+            margin-bottom: 1rem;
+        }
+        label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-size: 0.875rem;
+            color: var(--text-muted);
+        }
+        input, select {
+            width: 100%;
+            padding: 0.75rem;
+            border-radius: 6px;
+            border: 1px solid var(--border);
+            background-color: var(--bg);
+            color: var(--text);
+            font-size: 1rem;
+            box-sizing: border-box;
+        }
+        input:focus, select:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.2);
+        }
+        button {
+            width: 100%;
+            padding: 0.75rem;
+            border: none;
+            border-radius: 6px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            margin-top: 1rem;
+        }
+        .btn-primary {
+            background-color: var(--primary);
+            color: white;
+        }
+        .btn-primary:hover { background-color: #2563eb; }
+        
+        .btn-success {
+            background-color: var(--success);
+            color: white;
+        }
+        .btn-success:hover { background-color: #059669; }
+
+        .btn-danger {
+            background-color: var(--danger);
+            color: white;
+        }
+        .btn-danger:hover { background-color: #dc2626; }
+
+        .response-box {
+            background-color: #000;
+            color: #10b981;
+            padding: 1rem;
+            border-radius: 6px;
+            font-family: monospace;
+            white-space: pre-wrap;
+            margin-top: 1rem;
+            min-height: 100px;
+            overflow-x: auto;
+        }
+        .error { color: #ef4444; }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        th, td {
+            text-align: left;
+            padding: 0.75rem;
+            border-bottom: 1px solid var(--border);
+        }
+        th { color: var(--text-muted); font-size: 0.875rem; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="header">
+        <h1>🤖 Binance Futures Testnet Bot</h1>
+        <p style="color: var(--text-muted)">Place orders and monitor your testnet account directly from the web.</p>
+    </div>
+
+    <div class="grid">
+        <!-- Place Order Form -->
+        <div class="card">
+            <h2>Place New Order</h2>
+            <form id="orderForm">
+                <div class="form-group">
+                    <label>Symbol (e.g., BTCUSDT)</label>
+                    <input type="text" id="symbol" required placeholder="BTCUSDT">
+                </div>
+                
+                <div class="grid">
+                    <div class="form-group">
+                        <label>Side</label>
+                        <select id="side">
+                            <option value="BUY">BUY</option>
+                            <option value="SELL">SELL</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Type</label>
+                        <select id="type" onchange="togglePriceFields()">
+                            <option value="MARKET">MARKET</option>
+                            <option value="LIMIT">LIMIT</option>
+                            <option value="STOP_LIMIT">STOP_LIMIT</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Quantity</label>
+                    <input type="number" id="quantity" step="0.001" required placeholder="0.001">
+                </div>
+
+                <div class="form-group" id="priceField" style="display: none;">
+                    <label>Price</label>
+                    <input type="number" id="price" step="0.01" placeholder="90000">
+                </div>
+
+                <div class="form-group" id="stopPriceField" style="display: none;">
+                    <label>Stop Price</label>
+                    <input type="number" id="stop_price" step="0.01" placeholder="89000">
+                </div>
+
+                <button type="submit" class="btn-primary" id="submitBtn">Place Order</button>
+            </form>
+        </div>
+
+        <div>
+            <!-- Account Info -->
+            <div class="card">
+                <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border); padding-bottom: 0.75rem; margin-bottom: 1rem;">
+                    <h2 style="border: none; padding: 0; margin: 0;">Account Balances</h2>
+                    <button type="button" class="btn-primary" style="width: auto; margin: 0; padding: 0.4rem 1rem;" onclick="loadAccount()">Refresh</button>
+                </div>
+                <div style="overflow-x: auto;">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Asset</th>
+                                <th>Balance</th>
+                                <th>Unrealized PnL</th>
+                            </tr>
+                        </thead>
+                        <tbody id="accountTable">
+                            <tr><td colspan="3" style="text-align: center; color: var(--text-muted)">Loading...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Response Terminal -->
+            <div class="card">
+                <h2>API Response Log</h2>
+                <div id="terminal" class="response-box">Awaiting command...</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    function togglePriceFields() {
+        const type = document.getElementById('type').value;
+        const priceField = document.getElementById('priceField');
+        const stopPriceField = document.getElementById('stopPriceField');
+        
+        priceField.style.display = (type === 'LIMIT' || type === 'STOP_LIMIT') ? 'block' : 'none';
+        stopPriceField.style.display = type === 'STOP_LIMIT' ? 'block' : 'none';
+    }
+
+    function logResponse(data, isError = false) {
+        const terminal = document.getElementById('terminal');
+        const timestamp = new Date().toLocaleTimeString();
+        const content = typeof data === 'object' ? JSON.stringify(data, null, 2) : data;
+        const color = isError ? 'var(--danger)' : 'var(--success)';
+        
+        terminal.innerHTML = `<div style="color: #64748b; margin-bottom: 0.5rem">[${timestamp}]</div><span style="color: ${color}">${content}</span>`;
+    }
+
+    async function loadAccount() {
+        try {
+            document.getElementById('accountTable').innerHTML = '<tr><td colspan="3" style="text-align: center; color: var(--text-muted)">Fetching...</td></tr>';
+            const res = await fetch('/api/account');
+            const data = await res.json();
+            
+            if (data.status === 'success') {
+                const html = data.assets.map(a => `
+                    <tr>
+                        <td style="font-weight: 600">${a.asset}</td>
+                        <td>${parseFloat(a.walletBalance).toFixed(4)}</td>
+                        <td style="color: ${parseFloat(a.unrealizedProfit) >= 0 ? 'var(--success)' : 'var(--danger)'}">
+                            ${parseFloat(a.unrealizedProfit).toFixed(4)}
+                        </td>
+                    </tr>
+                `).join('');
+                document.getElementById('accountTable').innerHTML = html || '<tr><td colspan="3" style="text-align: center; color: var(--text-muted)">No assets found</td></tr>';
+            } else {
+                document.getElementById('accountTable').innerHTML = '<tr><td colspan="3" style="text-align: center; color: var(--danger)">Failed to load</td></tr>';
+                logResponse(data.message, true);
+            }
+        } catch (e) {
+            document.getElementById('accountTable').innerHTML = '<tr><td colspan="3" style="text-align: center; color: var(--danger)">Network error</td></tr>';
+            logResponse(e.message, true);
+        }
+    }
+
+    document.getElementById('orderForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        
+        const btn = document.getElementById('submitBtn');
+        const originalText = btn.innerText;
+        btn.innerText = 'Sending...';
+        btn.disabled = true;
+
+        const payload = {
+            symbol: document.getElementById('symbol').value,
+            side: document.getElementById('side').value,
+            type: document.getElementById('type').value,
+            quantity: document.getElementById('quantity').value,
+            price: document.getElementById('price').value || undefined,
+            stop_price: document.getElementById('stop_price').value || undefined
+        };
+
+        try {
+            logResponse("Sending request to Binance Testnet...\n" + JSON.stringify(payload, null, 2));
+            
+            const res = await fetch('/api/order', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(payload)
+            });
+            const data = await res.json();
+            
+            if (data.status === 'success') {
+                logResponse("✅ Order Placed Successfully!\n\n" + JSON.stringify(data.data, null, 2));
+                loadAccount(); // Refresh balance after order
+            } else {
+                logResponse("❌ Error: " + data.message, true);
+            }
+        } catch (e) {
+            logResponse("❌ Network Error: " + e.message, true);
+        } finally {
+            btn.innerText = originalText;
+            btn.disabled = false;
+        }
+    });
+
+    // Initialize
+    loadAccount();
+</script>
+
+</body>
+</html>
